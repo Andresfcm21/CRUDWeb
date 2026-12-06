@@ -1,0 +1,11 @@
+# Salida de Maven
+target/
+
+# Credenciales de la base de datos (no se suben al repositorio)
+config/db.properties
+
+# Archivos que genera el IDE
+.classpath
+.project
+.settings/
+.vscode/
