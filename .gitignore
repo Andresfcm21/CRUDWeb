@@ -9,3 +9,7 @@ config/db.properties
 .project
 .settings/
 .vscode/
+
+
+# Credenciales de la base de datos (no se suben al repositorio)
+src/main/resources/db.properties

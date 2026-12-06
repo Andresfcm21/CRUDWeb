@@ -1,0 +1,5 @@
+# Plantilla de conexion a la base de datos .
+
+db.url=jdbc:mysql://localhost:3306/db_crudweb_2?allowPublicKeyRetrieval=true&useSSL=false
+db.user=root
+db.password=
