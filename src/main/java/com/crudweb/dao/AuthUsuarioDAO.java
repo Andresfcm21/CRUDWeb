@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class AuthUsuarioDAO {
 
@@ -15,13 +16,21 @@ public class AuthUsuarioDAO {
         String sql = "INSERT INTO auth_usuario (correo, clave) values (?, ?)";
 
         try (Connection conn = ConexionBD.getConnection(); 
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
                 pstmt.setString(1, usuario.getCorreo());
                 pstmt.setString(2, usuario.getClave());
 
 
                 pstmt.executeUpdate();
+
+                /*Se crea el id_usuario en MySQL y se inserta en el objeto usuario */
+
+                try (ResultSet rs = pstmt.getGeneratedKeys()){
+                    if (rs.next()) {
+                        usuario.setIdUsuario(rs.getLong(1));
+                    }
+                }
             
         } 
     }
