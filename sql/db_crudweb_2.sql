@@ -27,6 +27,7 @@ DROP TABLE IF EXISTS auth_usuario;
 CREATE TABLE auth_usuario (
   id_usuario      BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   correo          VARCHAR(320)    NOT NULL,
+  clave			  VARCHAR(100)    NOT NULL,
   fecha_creacion  DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id_usuario),
   UNIQUE KEY uk_auth_usuario_correo (correo)
@@ -68,3 +69,4 @@ CREATE TABLE solicitud (
   CONSTRAINT chk_solicitud_numero_radicado
     CHECK (numero_radicado IS NULL OR LENGTH(numero_radicado) > 0)
 ) ENGINE=InnoDB;
+
