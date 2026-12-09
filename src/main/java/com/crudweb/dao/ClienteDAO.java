@@ -54,7 +54,7 @@ public class ClienteDAO {
         }
     }
 
-    /* metodo para actualizar los datos de un cliente (no cambia id_usuario) */
+    /* metodo para actualizar los datos de un cliente  */
 
     public boolean actualizar(Cliente cliente) throws SQLException {
 
@@ -75,5 +75,34 @@ public class ClienteDAO {
 
             return pstmt.executeUpdate() > 0;
         }
+    }
+
+    /* metodo para buscar el cliente de un usuario */
+
+    public Cliente buscarPorUsuario(long idUsuario) throws SQLException {
+
+        String sql = "SELECT id_cliente, id_usuario, tipo_documento_identidad, "
+                + "numero_documento_identidad, nombres, apellidos, telefono, correo_contacto "
+                + "FROM cliente WHERE id_usuario = ?";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setLong(1, idUsuario);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return new Cliente(
+                            rs.getLong("id_cliente"),
+                            rs.getLong("id_usuario"),
+                            rs.getString("tipo_documento_identidad"),
+                            rs.getString("numero_documento_identidad"),
+                            rs.getString("nombres"),
+                            rs.getString("apellidos"),
+                            rs.getString("telefono"),
+                            rs.getString("correo_contacto"));
+                }
+            }
+        }
+        return null;
     }
 }
